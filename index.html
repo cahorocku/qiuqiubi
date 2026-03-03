@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 宠物零食制作菜单</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff8c42;
+            --secondary: #6c5ce7;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e74c3c;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --protein: #e17055;
+            --fiber: #00b894;
+            --carbs: #fdcb6e;
+            --fat: #6c5ce7;
+            --vitamin: #e84393;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff6b6b 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Pet Cards */
+        .pets-section {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            width: 280px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .pet-card.active {
+            border: 3px solid var(--primary);
+        }
+
+        .pet-card.dog::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), #ff6b6b);
+        }
+
+        .pet-card.cat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), #a29bfe);
+        }
+
+        .pet-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: var(--light);
+        }
+
+        .pet-card.dog .pet-avatar { background: #ffeaa7; }
+        .pet-card.cat .pet-avatar { background: #dfe6e9; }
+
+        .pet-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .pet-info {
+            text-align: center;
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+
+        .pet-tags {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tag-puppy { background: #ffeaa7; color: #d63031; }
+        .tag-adult { background: #74b9ff; color: #0984e3; }
+        .tag-cat { background: #a29bfe; color: #6c5ce7; }
+
+        /* Filter Tabs */
+        .filter-section {
+            padding: 0 2rem 1rem;
+        }
+
+        .filter-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .filter-tab.active {
+            color: white;
+        }
+
+        .filter-tab[data-type="all"].active { background: var(--dark); }
+        .filter-tab[data-type="protein"].active { background: var(--protein); }
+        .filter-tab[data-type="fiber"].active { background: var(--fiber); }
+        .filter-tab[data-type="carbs"].active { background: var(--carbs); }
+        .filter-tab[data-type="fat"].active { background: var(--fat); }
+        .filter-tab[data-type="vitamin"].active { background: var(--vitamin); }
+
+        /* Snack Grid */
+        .snacks-container {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .snacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .snack-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .snack-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .snack-card.hidden {
+            display: none;
+        }
+
+        .snack-image {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .snack-image.protein { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .snack-image.fiber { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .snack-image.carbs { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .snack-image.fat { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .snack-image.vitamin { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+
+        .snack-type-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .snack-content {
+            padding: 1.5rem;
+        }
+
+        .snack-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .snack-desc {
+            color: #636e72;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .snack-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .snack-time {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            color: #636e72;
+        }
+
+        .snack-suitable {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .suitable-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            background: var(--light);
+        }
+
+        .suitable-icon.dog { background: #ffeaa7; }
+        .suitable-icon.cat { background: #dfe6e9; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-type {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #636e72;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--light);
+        }
+
+        .modal-body {
+            padding: 1.5rem 2rem;
+        }
+
+        .nutrition-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .nutrition-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .nutrition-progress {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .nutrition-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 1.5rem 0 1rem;
+            color: var(--dark);
+        }
+
+        .ingredients-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .ingredient-tag {
+            padding: 0.5rem 1rem;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .steps-list {
+            counter-reset: step;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            line-height: 1.6;
+            padding-top: 0.3rem;
+        }
+
+        .tips-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff9db 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .tips-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-list {
+            padding-left: 1.2rem;
+        }
+
+        .tips-list li {
+            margin-bottom: 0.3rem;
+            line-height: 1.5;
+        }
+
+        /* Nutrition Summary */
+        .nutrition-summary {
+            background: white;
+            margin: 2rem;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nutrition-summary h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .nutrition-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: var(--light);
+        }
+
+        .nutrition-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nutrition-name {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .nutrition-desc {
+            font-size: 0.8rem;
+            color: #636e72;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #636e72;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .pets-section {
+                padding: 1rem;
+            }
+            
+            .pet-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .snacks-container {
+                padding: 1rem;
+            }
+            
+            .modal-header, .modal-body {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .snack-card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>🐾 宠物零食制作菜单</h1>
+        <p>为你的毛孩子们制作健康美味的自制零食</p>
+    </header>
+
+    <!-- Pet Cards -->
+    <section class="pets-section">
+        <div class="pet-card dog" data-pet="qiubi">
+            <div class="pet-avatar">🐕</div>
+            <div class="pet-name">丘比</div>
+            <div class="pet-info">斑点狗 · 1岁 · 活泼好动</div>
+            <div class="pet-tags">
+                <span class="tag tag-puppy">幼犬</span>
+                <span class="tag">需要高蛋白</span>
+            </div>
+        </div>
+        <div class="pet-card cat" data-pet="dada">
+            <div class="pet-avatar">🐱</div>
+            <div class="pet-name">DADA</div>
+            <div class="pet-info">橘猫 · 9岁 · 温柔乖巧</div>
+            <div class="pet-tags">
+                <span class="tag tag-adult">成猫</span>
+                <span class="tag tag-cat">需要牛磺酸</span>
+            </div>
+        </div>
+        <div class="pet-card cat" data-pet="lajiao">
+            <div class="pet-avatar">🐱</div>
+            <div class="pet-name">辣椒</div>
+            <div class="pet-info">黑猫 · 9岁 · 好奇宝宝</div>
+            <div class="pet-tags">
+                <span class="tag tag-adult">成猫</span>
+                <span class="tag tag-cat">需要牛磺酸</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="filter-section">
+        <div class="filter-title">按营养成分筛选</div>
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-type="all">🍽️ 全部</button>
+            <button class="filter-tab" data-type="protein">🥩 蛋白质</button>
+            <button class="filter-tab" data-type="fiber">🥬 纤维</button>
+            <button class="filter-tab" data-type="carbs">🍠 碳水</button>
+            <button class="filter-tab" data-type="fat">🥑 健康脂肪</button>
+            <button class="filter-tab" data-type="vitamin">💊 维生素</button>
+        </div>
+    </section>
+
+    <!-- Snacks Grid -->
+    <section class="snacks-container">
+        <div class="snacks-grid" id="snacksGrid">
+            <!-- Snack cards will be generated by JS -->
+        </div>
+    </section>
+
+    <!-- Nutrition Summary -->
+    <section class="nutrition-summary">
+        <h2>🌟 营养成分指南</h2>
+        <div class="nutrition-grid">
+            <div class="nutrition-item">
+                <div class="nutrition-icon">🥩</div>
+                <div class="nutrition-name">蛋白质</div>
+                <div class="nutrition-desc">肌肉生长与修复</div>
+            </div>
+            <div class="nutrition-item">
+                <div class="nutrition-icon">🥬</div>
+                <div class="nutrition-name">纤维</div>
+                <div class="nutrition-desc">消化系统健康</div>
+            </div>
+            <div class="nutrition-item">
+                <div class="nutrition-icon">🍠</div>
+                <div class="nutrition-name">碳水化合物</div>
+                <div class="nutrition-desc">能量来源</div>
+            </div>
+            <div class="nutrition-item">
+                <div class="nutrition-icon">🥑</div>
+                <div class="nutrition-name">健康脂肪</div>
+                <div class="nutrition-desc">皮毛光泽与大脑</div>
+            </div>
+            <div class="nutrition-item">
+                <div class="nutrition-icon">💊</div>
+                <div class="nutrition-name">维生素</div>
+                <div class="nutrition-desc">免疫与代谢</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>💝 用心制作每一份零食 · 让爱宠健康快乐成长</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="modalTitle">零食名称</div>
+                    <span class="modal-type" id="modalType">类型</span>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent">
+                    <!-- Content will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Snack Data
+        const snacks = [
+            {
+                id: 1,
+                name: "鸡肉南瓜球",
+                type: "protein",
+                typeName: "蛋白质",
+                emoji: "🍗",
+                desc: "高蛋白低脂肪，适合活跃狗狗和猫咪",
+                time: "30分钟",
+                suitable: ["dog", "cat"],
+                nutrition: { protein: 45, fiber: 15, carbs: 25, fat: 15 },
+                ingredients: ["鸡胸肉 200g", "南瓜 100g", "鸡蛋 1个", "燕麦片 30g"],
+                steps: [
+                    "将鸡胸肉洗净，切成小块，用料理机打成肉泥",
+                    "南瓜去皮蒸熟，压成泥状",
+                    "将肉泥、南瓜泥、鸡蛋和燕麦片混合均匀",
+                    "搓成小球状，放在烤盘上",
+                    "180°C烤20分钟至表面金黄即可"
+                ],
+                tips: ["可一次多做些，冷冻保存一周", "南瓜有助消化，适合肠胃敏感的宠物"]
+            },
+            {
+                id: 2,
+                name: "三文鱼脆片",
+                type: "fat",
+                typeName: "健康脂肪",
+                emoji: "🐟",
+                desc: "富含Omega-3，让毛发更亮丽",
+                time: "4小时",
+                suitable: ["dog", "cat"],
+                nutrition: { protein: 35, fiber: 5, carbs: 10, fat: 50 },
+                ingredients: ["三文鱼 300g", "柠檬汁 少许", "迷迭香 适量"],
+                steps: [
+                    "三文鱼洗净切片，厚度约3mm",
+                    "用柠檬汁腌制10分钟去腥",
+                    "撒上迷迭香碎",
+                    "放入烘干机或烤箱低温烘干",
+                    "70°C烘干3-4小时至酥脆"
+                ],
+                tips: ["烘干时间越长越脆", "适合作为训练奖励零食"]
+            },
+            {
+                id: 3,
+                name: "胡萝卜苹果干",
+                type: "vitamin",
+                typeName: "维生素",
+                emoji: "🥕",
+                desc: "维生素A和C的天然来源",
+                time: "6小时",
+                suitable: ["dog"],
+                nutrition: { protein: 5, fiber: 30, carbs: 55, fat: 10 },
+                ingredients: ["胡萝卜 2根", "苹果 1个", "椰子油 少许"],
+                steps: [
+                    "胡萝卜洗净切薄片",
+                    "苹果去核切片",
+                    "表面刷薄薄一层椰子油",
+                    "放入烘干机60°C烘6小时",
+                    "至完全干燥即可"
+                ],
+                tips: ["苹果核有毒，务必去除干净", "烘干后密封保存可放一个月"]
+            },
+            {
+                id: 4,
+                name: "菠菜鸡肉卷",
+                type: "fiber",
+                typeName: "纤维",
+                emoji: "🌯",
+                desc: "高纤维助消化，控制体重好选择",
+                time: "40分钟",
+                suitable: ["dog", "cat"],
+                nutrition: { protein: 40, fiber: 35, carbs: 15, fat: 10 },
+                ingredients: ["鸡胸肉 250g", "菠菜 100g", "低脂芝士 30g"],
+                steps: [
+                    "菠菜焯水后切碎",
+                    "鸡胸肉切薄片，拍松",
+                    "将菠菜和芝士铺在鸡肉上",
+                    "卷起来用牙签固定",
+                    "200°C烤25分钟"
+                ],
+                tips: ["菠菜要焯水去除草酸", "适合减肥期的宠物"]
+            },
+            {
+                id: 5,
+                name: "牛肉甘薯饼",
+                type: "carbs",
+                typeName: "碳水",
+                emoji: "🥞",
+                desc: "能量满满，适合运动后的补充",
+                time: "45分钟",
+                suitable: ["dog"],
+                nutrition: { protein: 30, fiber: 20, carbs: 40, fat: 10 },
+                ingredients: ["牛肉馅 200g", "红薯 200g", "全麦面粉 50g", "鸡蛋 1个"],
+                steps: [
+                    "红薯蒸熟压成泥",
+                    "牛肉馅炒至变色",
+                    "混合所有材料搅拌均匀",
+                    "搓成饼状",
+                    "平底锅煎至两面金黄"
+                ],
+                tips: ["牛肉选择瘦肉部位", "可作为主食替代品"]
+            },
+            {
+                id: 6,
+                name: "金枪鱼猫薄荷饼干",
+                type: "protein",
+                typeName: "蛋白质",
+                emoji: "🐟",
+                desc: "猫咪的最爱，含猫薄荷让猫咪开心",
+                time: "35分钟",
+                suitable: ["cat"],
+                nutrition: { protein: 50, fiber: 10, carbs: 20, fat: 20 },
+                ingredients: ["金枪鱼罐头 1罐", "低筋面粉 100g", "鸡蛋 1个", "猫薄荷 适量"],
+                steps: [
+                    "金枪鱼沥干水份",
+                    "将所有材料混合成面团",
+                    "擀成薄片，用模具压出形状",
+                    "170°C烤20分钟",
+                    "冷却后撒上猫薄荷"
+                ],
+                tips: ["选择水浸金枪鱼更健康", "猫薄荷可换成猫草"]
+            },
+            {
+                id: 7,
+                name: "蓝莓酸奶冻",
+                type: "vitamin",
+                typeName: "维生素",
+                emoji: "🫐",
+                desc: "夏季解暑佳品，富含抗氧化剂",
+                time: "3小时",
+                suitable: ["dog"],
+                nutrition: { protein: 15, fiber: 15, carbs: 35, fat: 35 },
+                ingredients: ["无糖酸奶 200g", "蓝莓 100g", "香蕉 1根", "花生酱 1勺"],
+                steps: [
+                    "蓝莓洗净沥干",
+                    "香蕉切段",
+                    "所有材料放入搅拌机打匀",
+                    "倒入冰格模具",
+                    "冷冻3小时以上"
+                ],
+                tips: ["选择无糖无木糖醇的酸奶", "适合炎热夏日降温"]
+            },
+            {
+                id: 8,
+                name: "鸡肝蔬菜丁",
+                type: "protein",
+                typeName: "蛋白质",
+                emoji: "🍖",
+                desc: "富含铁质和维生素A",
+                time: "25分钟",
+                suitable: ["dog", "cat"],
+                nutrition: { protein: 55, fiber: 15, carbs: 15, fat: 15 },
+                ingredients: ["鸡肝 200g", "胡萝卜 50g", "豌豆 50g", "南瓜 50g"],
+                steps: [
+                    "鸡肝洗净去筋膜，切小丁",
+                    "蔬菜切丁备用",
+                    "鸡肝焯水去血水",
+                    "所有材料混合蒸15分钟",
+                    "放凉后分装保存"
+                ],
+                tips: ["鸡肝不宜多吃，每周1-2次即可", "内脏类零食要控制量"]
+            },
+            {
+                id: 9,
+                name: "燕麦南瓜条",
+                type: "fiber",
+                typeName: "纤维",
+                emoji: "🥖",
+                desc: "磨牙洁齿好选择",
+                time: "50分钟",
+                suitable: ["dog"],
+                nutrition: { protein: 15, fiber: 45, carbs: 30, fat: 10 },
+                ingredients: ["燕麦粉 150g", "南瓜泥 200g", "鸡蛋 1个", "肉桂粉 少许"],
+                steps: [
+                    "南瓜蒸熟压成泥",
+                    "混合所有材料揉成面团",
+                    "擀成0.5cm厚片",
+                    "切成长条状",
+                    "180°C烤40分钟至硬脆"
+                ],
+                tips: ["烤得越硬越有磨牙效果", "肉桂粉可选，有助口气清新"]
+            },
+            {
+                id: 10,
+                name: "鸡蛋干酪球",
+                type: "fat",
+                typeName: "健康脂肪",
+                emoji: "🧀",
+                desc: "钙质丰富，适合成长期幼犬",
+                time: "20分钟",
+                suitable: ["dog"],
+                nutrition: { protein: 35, fiber: 5, carbs: 15, fat: 45 },
+                ingredients: ["鸡蛋 2个", "低脂奶酪 100g", "全麦面包屑 50g"],
+                steps: [
+                    "鸡蛋煮熟切碎",
+                    "奶酪切小丁",
+                    "混合鸡蛋和奶酪",
+                    "搓成小球裹上面包屑",
+                    "烤箱180°C烤10分钟"
+                ],
+                tips: ["选择低钠奶酪更健康", "幼犬一次吃1-2个即可"]
+            },
+            {
+                id: 11,
+                name: "沙丁鱼猫条",
+                type: "fat",
+                typeName: "健康脂肪",
+                emoji: "🐠",
+                desc: "富含钙质和Omega-3，猫咪最爱",
+                time: "40分钟",
+                suitable: ["cat"],
+                nutrition: { protein: 40, fiber: 5, carbs: 10, fat: 45 },
+                ingredients: ["沙丁鱼 200g", "土豆 100g", "蛋黄 1个"],
+                steps: [
+                    "沙丁鱼去骨取肉",
+                    "土豆蒸熟压泥",
+                    "混合所有材料搅打细腻",
+                    "装入裱花袋挤成条状",
+                    "180°C烤25分钟"
+                ],
+                tips: ["务必去干净鱼骨", "可做成肉泥状给老年猫"]
+            },
+            {
+                id: 12,
+                name: "西葫芦鸡肉丁",
+                type: "vitamin",
+                typeName: "维生素",
+                emoji: "🥒",
+                desc: "低热量高水分，补水好选择",
+                time: "20分钟",
+                suitable: ["dog", "cat"],
+                nutrition: { protein: 45, fiber: 25, carbs: 20, fat: 10 },
+                ingredients: ["鸡胸肉 200g", "西葫芦 150g", "鸡高汤 50ml"],
+                steps: [
+                    "鸡胸肉和西葫芦切小丁",
+                    "锅中加少许高汤",
+                    "放入食材中火翻炒",
+                    "炒至鸡肉变白熟透",
+                    "放凉后食用"
+                ],
+                tips: ["可作为湿粮搭配干粮", "水分多适合不爱喝水的宠物"]
+            }
+        ];
+
+        // Color mapping for types
+        const typeColors = {
+            protein: '#e17055',
+            fiber: '#00b894',
+            carbs: '#fdcb6e',
+            fat: '#6c5ce7',
+            vitamin: '#e84393'
+        };
+
+        // Render snacks
+        function renderSnacks(filter = 'all') {
+            const grid = document.getElementById('snacksGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? snacks 
+                : snacks.filter(s => s.type === filter);
+
+            filtered.forEach((snack, index) => {
+                const card = document.createElement('div');
+                card.className = 'snack-card';
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.onclick = () => openModal(snack);
+
+                card.innerHTML = `
+                    <div class="snack-image ${snack.type}">
+                        <span>${snack.emoji}</span>
+                        <span class="snack-type-badge" style="background: ${typeColors[snack.type]}">
+                            ${snack.typeName}
+                        </span>
+                    </div>
+                    <div class="snack-content">
+                        <h3 class="snack-title">${snack.name}</h3>
+                        <p class="snack-desc">${snack.desc}</p>
+                        <div class="snack-meta">
+                            <span class="snack-time">⏱️ ${snack.time}</span>
+                            <div class="snack-suitable">
+                                ${snack.suitable.includes('dog') ? '<span class="suitable-icon dog">🐕</span>' : ''}
+                                ${snack.suitable.includes('cat') ? '<span class="suitable-icon cat">🐱</span>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderSnacks(tab.dataset.type);
+            });
+        });
+
+        // Pet cards interaction
+        document.querySelectorAll('.pet-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('active');
+                
+                // Get selected pets
+                const selectedPets = Array.from(document.querySelectorAll('.pet-card.active'))
+                    .map(c => c.dataset.pet);
+                
+                // Filter snacks based on selected pets
+                if (selectedPets.length > 0) {
+                    const isDogSelected = selectedPets.includes('qiubi');
+                    const isCatSelected = selectedPets.includes('dada') || selectedPets.includes('lajiao');
+                    
+                    document.querySelectorAll('.snack-card').forEach(snackCard => {
+                        const snackId = parseInt(snackCard.onclick.toString().match(/id:\s*(\d+)/)?.[1]);
+                        const snack = snacks.find(s => s.id === snackId);
+                        
+                        if (snack) {
+                            let show = false;
+                            if (isDogSelected && isCatSelected) {
+                                show = snack.suitable.includes('dog') && snack.suitable.includes('cat');
+                            } else if (isDogSelected) {
+                                show = snack.suitable.includes('dog');
+                            } else if (isCatSelected) {
+                                show = snack.suitable.includes('cat');
+                            }
+                            snackCard.style.display = show ? 'block' : 'none';
+                        }
+                    });
+                } else {
+                    document.querySelectorAll('.snack-card').forEach(c => c.style.display = 'block');
+                }
+            });
+        });
+
+        // Modal functions
+        function openModal(snack) {
+            document.getElementById('modalTitle').textContent = snack.name;
+            const typeEl = document.getElementById('modalType');
+            typeEl.textContent = snack.typeName;
+            typeEl.style.background = typeColors[snack.type];
+
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="nutrition-bar">
+                    <div class="nutrition-label">
+                        <span>🥩 蛋白质</span>
+                        <span>${snack.nutrition.protein}%</span>
+                    </div>
+                    <div class="nutrition-progress">
+                        <div class="nutrition-fill" style="width: ${snack.nutrition.protein}%; background: var(--protein)"></div>
+                    </div>
+                </div>
+                <div class="nutrition-bar">
+                    <div class="nutrition-label">
+                        <span>🥬 纤维</span>
+                        <span>${snack.nutrition.fiber}%</span>
+                    </div>
+                    <div class="nutrition-progress">
+                        <div class="nutrition-fill" style="width: ${snack.nutrition.fiber}%; background: var(--fiber)"></div>
+                    </div>
+                </div>
+                <div class="nutrition-bar">
+                    <div class="nutrition-label">
+                        <span>🍠 碳水</span>
+                        <span>${snack.nutrition.carbs}%</span>
+                    </div>
+                    <div class="nutrition-progress">
+                        <div class="nutrition-fill" style="width: ${snack.nutrition.carbs}%; background: var(--carbs)"></div>
+                    </div>
+                </div>
+                <div class="nutrition-bar">
+                    <div class="nutrition-label">
+                        <span>🥑 脂肪</span>
+                        <span>${snack.nutrition.fat}%</span>
+                    </div>
+                    <div class="nutrition-progress">
+                        <div class="nutrition-fill" style="width: ${snack.nutrition.fat}%; background: var(--fat)"></div>
+                    </div>
+                </div>
+
+                <h4 class="section-title">📝 所需食材</h4>
+                <div class="ingredients-list">
+                    ${snack.ingredients.map(i => `<span class="ingredient-tag">${i}</span>`).join('')}
+                </div>
+
+                <h4 class="section-title">👨‍🍳 制作步骤</h4>
+                <div class="steps-list">
+                    ${snack.steps.map((step, i) => `
+                        <div class="step-item">
+                            <span class="step-number">${i + 1}</span>
+                            <span class="step-text">${step}</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="tips-box">
+                    <div class="tips-title">💡 小贴士</div>
+                    <ul class="tips-list">
+                        ${snack.tips.map(t => `<li>${t}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize
+        renderSnacks();
+    </script>
+</body>
+</html>
